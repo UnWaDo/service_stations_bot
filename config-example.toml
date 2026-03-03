@@ -1,0 +1,24 @@
+[bot]
+token = "TG_TOKEN"
+general_log_chat_id = "CHAT_ID_FOR_LOGS"
+admin_ids = []
+
+[database]
+host = "postgres"
+port = 5432
+user = "postgres"
+password = "postgres"
+name = "service_stations"
+
+[redis]
+host = "redis"
+port = 6379
+user = ""
+password = ""
+db = 0
+
+[application]
+log_level = "DEBUG"
+phone_validation_regex = "^\\+7\\d{10}$"
+max_stations_per_page = 8
+reminder_period_minutes = 10
