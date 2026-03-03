@@ -89,25 +89,28 @@ brand_name
 
 ### Local Setup
 
-```bash
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+This project uses **uv** for dependency management.
 
-# Install dependencies
-pip install -e .[dev]
+```bash
+# Install uv if you haven't already
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Create virtual environment and install dependencies
+uv venv
+source .venv/bin/activate
+uv pip install -e .[dev]
 
 # Run database migrations
-alembic upgrade head
+uv run alembic upgrade head
 
 # Run the bot
-python main.py
+uv run main.py
 ```
 
 ### Testing
 
 ```bash
-pytest tests/
+uv run pytest tests/
 ```
 
 ## Project Structure
